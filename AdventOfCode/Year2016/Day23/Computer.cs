@@ -40,8 +40,6 @@
 
         public void Execute()
         {
-            this.verbose = verbose;
-
             while (this.location < this.program.Length)
             {
                 this.instructionMap[this.program[this.location][0]](this.program[this.location], false);
