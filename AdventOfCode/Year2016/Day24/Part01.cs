@@ -1,149 +1,192 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace AdventOfCode.Year2016.Day24
+﻿namespace AdventOfCode.Year2016.Day24
 {
+    using System;
+    using System.Collections.Generic;
+    using AdventOfCode.Helpers;
+
     public class Part01 : ISolution
     {
-        private const char Wall = '#';
-        private const char Poi = 'P';
-        private const char Space = '.';
-
         public string Solve(string input)
         {
             // First we need to parse the input and build a map of points.
-            var map = new Dictionary<(int X, int Y), char>();
+            var map = new HashSet<(int X, int Y)>();
             (int X, int Y) startLocation = (0, 0);
             int poiCount = 0;
             var allPois = new List<(int X, int Y)>();
 
-            string[] rows = input.Split(Environment.NewLine);
-
-            for (int y = 0; y < rows.Length; ++y)
+            int y = 0;
+            foreach (StringExtensions.StringSplitEntry row in input.SplitLines())
             {
-                for (int x = 0; x < rows[0].Length; ++x)
+                for (int x = 0; x < row.Line.Length; ++x)
                 {
-                    switch (rows[y][x])
+                    switch (row.Line[x])
                     {
                         case '#':
-                            map[(x, y)] = Wall;
                             break;
 
                         case '0':
                             startLocation = (x, y);
-                            map[(x, y)] = Space;
+                            map.Add((x, y));
                             break;
 
                         case '.':
-                            map[(x, y)] = Space;
+                            map.Add((x, y));
                             break;
 
                         default:
-                            map[(x, y)] = Poi;
+                            map.Add((x, y));
                             allPois.Add((x, y));
                             ++poiCount;
                             break;
                     }
                 }
+
+                ++y;
             }
 
-            // Now we will do a basic breadth first search to find the route that hits all the POIs first.
-            // This is a bit of an odd one since we are allowed to visit spaces more than once, so we can't
-            // do the normal thing of dropping routes if we hit a space for the second time. This means we'll
-            // need to find an alternate way of prioritising the queue...
-            // For each route on the queue, we need to track:
-            // 1. Which POIs it has collected already
-            // 2. Where it was in the previous step. We will allow "turning around", but only when we hit
-            //    a POI that we didn't previously have.
-            var routeQueue = new PriorityQueue<RouteState, int>();
+            Dictionary<((int X, int Y) From, (int X, int Y) To), int> shortestPaths = new();
 
-            var initialState = new RouteState
+            // Next step is a BFS to find the distances between all the POIs in the map. We also need the distances from the start position to
+            // each POI.
+            foreach ((int X, int Y) from in allPois)
             {
-                Position = startLocation,
-                PreviousPosition = null,
+                shortestPaths.Add((startLocation, from), FindShortestPath(map, startLocation, from));
+
+                foreach ((int X, int Y) to in allPois)
+                {
+                    if (from == to)
+                    {
+                        continue;
+                    }
+
+                    if (shortestPaths.TryGetValue((to, from), out int result))
+                    {
+                        shortestPaths.Add((from, to), result);
+                    }
+                    else
+                    {
+                        shortestPaths.Add((from, to), FindShortestPath(map, from, to));
+                    }
+                }
+            }
+
+            // Now we need to look at the best sequence to visit the POIs in. We always need to start at the beginning
+            Queue<RouteState> stateQueue = new();
+            int shortestPathSoFar = int.MaxValue;
+
+            var state = new RouteState
+            {
                 CollectedPois = new List<(int X, int Y)>(),
+                Location = startLocation,
                 Steps = 0,
             };
 
-            routeQueue.Enqueue(initialState, 0);
+            stateQueue.Enqueue(state);
 
-            while (routeQueue.Count > 0)
+            while (stateQueue.Count > 0)
             {
-                RouteState current = routeQueue.Dequeue();
-                bool justCollectedAPoi = false;
+                RouteState current = stateQueue.Dequeue();
 
-                var nextPoisList = new List<(int, int)>(current.CollectedPois);
-
-                if (allPois.Contains(current.Position) && !current.CollectedPois.Contains(current.Position))
+                if (current.Steps >= shortestPathSoFar)
                 {
-                    // We're on a POI we haven't seen before.
-                    nextPoisList.Add(current.Position);
-                    justCollectedAPoi = true;
-
-                    // If we've got all the POIs we're done
-                    if (nextPoisList.Count == poiCount)
-                    {
-                        return current.Steps.ToString();
-                    }
+                    // Abandon this route
+                    continue;
                 }
 
-                // Where to next?
-                foreach ((int X, int Y) nextPosition in PossibleNextPositions(current.Position, current.PreviousPosition, map, justCollectedAPoi))
+                if (current.CollectedPois.Count == allPois.Count)
                 {
-                    routeQueue.Enqueue(
-                        new RouteState
-                        {
-                            Position = nextPosition,
-                            PreviousPosition = current.Position,
-                            CollectedPois = new List<(int, int)>(nextPoisList),
-                            Steps = current.Steps + 1,
-                        },
-                        ((poiCount - nextPoisList.Count) * 10000) + current.Steps + 1);
+                    // We've got all the POIs in fewer steps than the current best
+                    shortestPathSoFar = current.Steps;
+                    continue;
+                }
 
-                    if (routeQueue.Count % 10000 == 0)
+                // Continue on this path
+                foreach ((int X, int Y) poi in allPois)
+                {
+                    if (!current.CollectedPois.Contains(poi))
                     {
-                        Console.WriteLine($"RouteQueue contains {routeQueue.Count} entries");
+                        var next = new RouteState
+                        {
+                            CollectedPois = new List<(int X, int Y)>(current.CollectedPois),
+                            Location = poi,
+                            Steps = current.Steps + shortestPaths[(current.Location, poi)],
+                        };
+
+                        next.CollectedPois.Add(poi);
+
+                        stateQueue.Enqueue(next);
                     }
                 }
             }
 
-            return "It went wrong";
+            return shortestPathSoFar.ToString();
         }
 
-        private static int ShortestDistanceBetweenTwoPoints()
+        private static int FindShortestPath(HashSet<(int X, int Y)> map, (int X, int Y) from, (int X, int Y) to)
         {
-            return 0;
-        }
+            // Standard BFS for the shortest path.
+            Queue<((int X, int Y) Location, int Steps)> pathQueue = new();
+            HashSet<(int X, int Y)> visitedLocations = new();
 
-        private static IEnumerable<(int X, int Y)> PossibleNextPositions((int X, int Y) currentPosition, (int X, int Y)? previousPosition, Dictionary<(int X, int Y), char> map, bool justCollectedAPoi)
-        {
-            (int, int)[] possibles = new[]
-            {
-                (currentPosition.X, currentPosition.Y + 1),
-                (currentPosition.X, currentPosition.Y - 1),
-                (currentPosition.X + 1, currentPosition.Y),
-                (currentPosition.X - 1, currentPosition.Y),
-            };
+            pathQueue.Enqueue((from, 0));
 
-            foreach (var possible in possibles)
+            while (pathQueue.Count > 0)
             {
-                // We can move to the space if:
-                // 1. It's not a wall, and
-                // 2. It's not where we were previously UNLESS we're currently on a POI, in which case we allow backtracking.
-                if (map[possible] != Wall && (possible != previousPosition || justCollectedAPoi))
+                ((int X, int Y) Location, int Steps) current = pathQueue.Dequeue();
+
+                if (current.Location == to)
                 {
-                    yield return possible;
+                    return current.Steps;
                 }
+
+                if (visitedLocations.Contains(current.Location))
+                {
+                    continue;
+                }
+
+                visitedLocations.Add(current.Location);
+
+                foreach ((int X, int Y) next in PossibleNextPositions(current.Location, map))
+                {
+                    pathQueue.Enqueue((next, current.Steps + 1));
+                }
+            }
+
+            throw new Exception();
+        }
+
+        private static IEnumerable<(int X, int Y)> PossibleNextPositions((int X, int Y) currentPosition, HashSet<(int X, int Y)> map)
+        {
+            (int X, int) next = (currentPosition.X, currentPosition.Y + 1);
+            if (map.Contains(next))
+            {
+                yield return next;
+            }
+
+            next = (currentPosition.X, currentPosition.Y - 1);
+            if (map.Contains(next))
+            {
+                yield return next;
+            }
+
+            next = (currentPosition.X + 1, currentPosition.Y);
+            if (map.Contains(next))
+            {
+                yield return next;
+            }
+
+            next = (currentPosition.X - 1, currentPosition.Y);
+            if (map.Contains(next))
+            {
+                yield return next;
             }
         }
 
         private class RouteState
         {
-            public (int X, int Y) Position { get; set; }
-
-            public (int X, int Y)? PreviousPosition { get; set; }
-
             public List<(int X, int Y)> CollectedPois { get; set; }
+
+            public (int X, int Y) Location { get; set; }
 
             public int Steps { get; set; }
         }
