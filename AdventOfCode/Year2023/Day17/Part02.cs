@@ -1,12 +1,11 @@
-﻿namespace AdventOfCode.Year2023.Day17
-{
-    using AdventOfCode;
+﻿namespace AdventOfCode.Year2023.Day17;
 
-    public class Part02 : ISolution
+using AdventOfCode;
+
+public class Part02 : ISolution
+{
+    public string Solve(string[] input)
     {
-        public string Solve(string[] input)
-        {
-            return string.Empty;
-        }
+        return string.Empty;
     }
 }
