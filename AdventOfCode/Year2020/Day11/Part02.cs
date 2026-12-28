@@ -13,7 +13,7 @@
 
         public string Solve(string[] input)
         {
-            this.totalColumns = input.Length;
+            this.totalColumns = input[0].Length;
 
             // Get rid of the newlines
             char[] grid = string.Join(string.Empty, input).ToCharArray();

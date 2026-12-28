@@ -7,7 +7,7 @@
     {
         public string Solve(string[] input)
         {
-            bool testMode = input.Length < 100;
+            bool testMode = input[0].Length < 100;
             int width = testMode ? 3 : 25;
             int height = testMode ? 2 : 6;
 
