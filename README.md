@@ -29,12 +29,10 @@ To run a solution, you first need to add your own [puzzle input](#puzzle-inputs)
 
 In VS Code, the **Run AoC solution** launch profile asks for the year, day and part, and defaults to today's puzzle.
 
-To run a day's benchmarks:
+To run a day's benchmarks (add `1` or `2` at the end for a single part):
 
 ```bash
-dotnet build -c Release
-cd AdventOfCode.Benchmarks/bin/Release/net10.0
-dotnet AdventOfCode.Benchmarks.dll 2024 1
+dotnet run --project AdventOfCode.Benchmarks -c Release -- 2024 1
 ```
 
 A few tests are known to fail, and one 2024 test never seems to finish, so avoid running the whole suite at once. The details are in [AGENTS.md](AGENTS.md#known-test-failures).
@@ -113,7 +111,7 @@ The final day of each event has no second puzzle: its last star is awarded for c
 I use [Claude Code](https://claude.com/claude-code) to look after the project, but **solving the puzzles is my job**. The rules I've set are:
 
 - **No solving.** Claude never writes code that solves a puzzle, or part of one.
-- **Scaffolding is fine.** When I ask, it can set up a new day: empty solution classes, tests, benchmarks and project entries.
+- **Scaffolding is fine.** When I ask, it can set up a new day: empty solution classes, tests and an input file.
 - **Hands off solutions.** It doesn't edit them, except for mechanical fixes I explicitly ask for, such as input parsing, that leave the solving logic alone.
 - **No spoilers.** It gives hints, reviews or explanations only when I ask.
 - **Shared helpers only on request.** It adds or changes them only when I ask for that specific helper.

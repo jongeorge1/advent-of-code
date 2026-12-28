@@ -1,22 +1,24 @@
-﻿using BenchmarkDotNet.Configs;
+using AdventOfCode;
+using AdventOfCode.Benchmarks;
+using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Running;
-
-IConfig config = new DebugInProcessConfig();
 
 int year = int.Parse(args[0]);
 int day = int.Parse(args[1]);
+int[] requestedParts = args.Length == 3 ? [int.Parse(args[2])] : [1, 2];
 
-int? part = args.Length == 3 ? int.Parse(args[2]) : null;
+// Some days have only one part, so leave out any that don't exist.
+int[] parts = requestedParts
+    .Where(part => typeof(ISolution).Assembly.GetType($"AdventOfCode.Year{year:D4}.Day{day:D2}.Part{part:D2}") is not null)
+    .ToArray();
 
-string className = part.HasValue
-    ? $"AdventOfCode.Benchmarks.Year{year:D4}Day{day:D2}Part{part:D2}"
-    : $"AdventOfCode.Benchmarks.Year{year:D4}Day{day:D2}";
-
-Type ? targetType = typeof(Program).Assembly.GetType(className);
-
-if (targetType is null)
+if (parts.Length == 0)
 {
-    throw new NotImplementedException("The requested benchmark does not exist");
+    throw new NotImplementedException("The requested solution does not exist");
 }
 
-BenchmarkRunner.Run(targetType, config);
+SolutionBenchmark.Year = year;
+SolutionBenchmark.Day = day;
+SolutionBenchmark.Parts = parts;
+
+BenchmarkRunner.Run<SolutionBenchmark>(new DebugInProcessConfig());

@@ -8,7 +8,7 @@ Jonathan's solutions to the [Advent of Code](https://adventofcode.com/) puzzles,
 
 | Area | What you may do |
 |---|---|
-| Scaffolding: stub classes, test cases, benchmarks, `input.txt` placeholders, `.csproj` entries | Write freely when asked to set up a day or year |
+| Scaffolding: stub classes, test cases, `input.txt` placeholders | Write freely when asked to set up a day or year |
 | Infrastructure: `Program.cs`, `SolutionFactory.cs`, test methods, benchmark harness, build and dev container config | Change when asked |
 | Solutions: `PartNN.cs` and any other solution code under `YearYYYY/` (e.g. `Garden.cs`, `IntCodeVm/`) | Never edit, other than to create the initial stubs. This includes bug fixes, refactoring and style fixes. The one exception is a mechanical fix the user explicitly asks for (such as input parsing or newline handling) that leaves the solving logic alone |
 | `AdventOfCode/Helpers` | Add or change a helper only when the user explicitly requests that helper. Never do so on your own initiative or as a route to solving a puzzle |
@@ -27,7 +27,7 @@ Work directly on `main`. Don't create feature branches or worktrees unless speci
   - `YearYYYY/DayDD/`: `Part01.cs`, `Part02.cs`, `input.txt`, and sometimes supporting types or extra tests.
   - `YearYYYY/AoCTestCases.cs`: the example tests for the whole year.
   - `Helpers/`: general-purpose code shared across years (grids, directions, number theory, parsing).
-- `AdventOfCode.Benchmarks/`: BenchmarkDotNet project with one `YearYYYY.cs` per year.
+- `AdventOfCode.Benchmarks/`: BenchmarkDotNet project. `SolutionBenchmark` covers every day, so new days need no benchmark code.
 
 Each part implements `ISolution` (`string Solve(string[] input)`), taking the input as lines and returning the answer as a string. `SolutionFactory` finds it by reflection, so the name must be exactly `AdventOfCode.YearYYYY.DayDD.PartNN`, with a public parameterless constructor.
 
@@ -84,15 +84,7 @@ When downloading from adventofcode.com:
    ```
 
 2. Create `input.txt` in the same folder, empty if the user hasn't supplied the input. Never overwrite one that has content. See [Puzzle inputs](#puzzle-inputs).
-3. Add an entry for `input.txt` to `AdventOfCode.csproj`. There is no wildcard, and the runner and benchmarks can't find the file without it:
-
-   ```xml
-   <None Update="Year2025\Day12\input.txt">
-     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-   </None>
-   ```
-
-4. Add `DataRow`s (day, part, input, expected result) to the year's `AoCTestCases.cs`, in day and part order. Use `\r\n` between input lines:
+3. Add `DataRow`s (day, part, input, expected result) to the year's `AoCTestCases.cs`, in day and part order. Use `\r\n` between input lines:
 
    ```csharp
    [DataRow(12, 1, "line 1\r\nline 2", "42", DisplayName = "Day 12, Part 1 - Example")]
@@ -101,9 +93,10 @@ When downloading from adventofcode.com:
    Give each `DataRow` a unique `DisplayName`, numbering them where a part has several examples ("Example 1", "Example 2").
 
    Where there is no example yet, use `""` for both input and expected result. This passes against the stub.
-5. Add a `[MemoryDiagnoser]` class named `YearYYYYDayDD`, deriving from `BenchmarkBase`, to `AdventOfCode.Benchmarks/YearYYYY.cs`. `BenchmarkBase` creates both parts, so it throws if either class is missing.
 
-For a new year, also create `AoCTestCases.cs` (with the year updated in its `SolutionFactory.GetSolution` call) and the benchmarks file.
+The project file and benchmarks pick up new days automatically.
+
+For a new year, also create `AoCTestCases.cs` (with the year updated in its `SolutionFactory.GetSolution` call).
 
 Test cases generally come from the puzzle pages. The user sometimes adds their own for edge cases, so don't remove tests that aren't in the puzzle text.
 
@@ -124,9 +117,8 @@ dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025&Name~Day 12"
 # Year and day also accept "today". The VS Code launch profile "Run AoC solution" prompts for all three
 dotnet run --project AdventOfCode -c Release -- 2025 12 1
 
-# Benchmark a day. Must run from the output folder, as input paths are relative to the working directory
-dotnet build -c Release
-cd AdventOfCode.Benchmarks/bin/Release/net10.0 && dotnet AdventOfCode.Benchmarks.dll 2025 12
+# Benchmark a day: year day [part]
+dotnet run --project AdventOfCode.Benchmarks -c Release -- 2025 12
 ```
 
 - Prefer filtered test runs: some tests in 2016, 2020, 2021 and 2024 are slow, taking from tens of seconds to minutes.
