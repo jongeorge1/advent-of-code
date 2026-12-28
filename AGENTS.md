@@ -97,7 +97,7 @@ dotnet run --project AdventOfCode -c Release -- 2025 12 1
 
 # Benchmark a day. Must run from the output folder, as input paths are relative to the working directory
 dotnet build -c Release
-cd AdventOfCode.Benchmarks/bin/Release/net9.0 && dotnet AdventOfCode.Benchmarks.dll 2025 12
+cd AdventOfCode.Benchmarks/bin/Release/net10.0 && dotnet AdventOfCode.Benchmarks.dll 2025 12
 ```
 
 - Prefer filtered test runs: some tests in 2016, 2020, 2021 and 2024 are slow, taking from tens of seconds to minutes.

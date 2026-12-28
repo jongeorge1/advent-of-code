@@ -6,7 +6,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build AdventOfCode",
-      "program": "${workspaceFolder}/AdventOfCode/bin/Debug/net9.0/aoc.dll",
+      "program": "${workspaceFolder}/AdventOfCode/bin/Debug/net10.0/aoc.dll",
       "args": ["${input:year}", "${input:day}", "${input:part}"],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
