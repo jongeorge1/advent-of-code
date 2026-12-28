@@ -9,7 +9,7 @@ public class StateTests
     [TestMethod]
     public void ParseSetsYOffsetCorrectly()
     {
-        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split(Environment.NewLine));
+        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split("\r\n"));
 
         Assert.AreEqual(7, state.YOffset);
     }
@@ -17,7 +17,7 @@ public class StateTests
     [TestMethod]
     public void ParseSetsYMaxCorrectly()
     {
-        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split(Environment.NewLine));
+        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split("\r\n"));
 
         Assert.AreEqual(5, state.MaxY);
     }
@@ -25,7 +25,7 @@ public class StateTests
     [TestMethod]
     public void ParseSetsWallsCorrectly()
     {
-        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split(Environment.NewLine));
+        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split("\r\n"));
 
         int[] wallLocations = [0, 1, 2, 3, 4, 5, 6, 7, 13, 14, 20, 21, 27, 28, 29, 30, 31, 32, 33, 34];
 
@@ -38,7 +38,7 @@ public class StateTests
     [TestMethod]
     public void ParseSetsSpacesCorrectly()
     {
-        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split(Environment.NewLine));
+        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split("\r\n"));
 
         int[] spaceLocations = [8, 9, 10, 11, 12, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26];
 
@@ -51,7 +51,7 @@ public class StateTests
     [TestMethod]
     public void ParseSetsElvesCorrectly()
     {
-        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split(Environment.NewLine));
+        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split("\r\n"));
 
         int[] elfLocations = [11, 15, 19, 25];
 
@@ -64,7 +64,7 @@ public class StateTests
     [TestMethod]
     public void ParseSetsGoblinsCorrectly()
     {
-        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split(Environment.NewLine));
+        var state = State.Parse("#######\r\n#.G.E.#\r\n#E.G.E#\r\n#.G.E.#\r\n#######".Split("\r\n"));
 
         int[] goblinLocations = [9, 17, 23];
 

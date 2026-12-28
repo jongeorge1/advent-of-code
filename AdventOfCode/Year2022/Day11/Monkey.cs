@@ -10,7 +10,7 @@
 
         public Monkey(string configuration, Func<long, long>? stressManagementStrategy = null)
         {
-            string[] configurationRows = configuration.Split(Environment.NewLine);
+            string[] configurationRows = configuration.ReplaceLineEndings().Split(Environment.NewLine);
 
             this.Number = configurationRows[0][7] - '0';
 

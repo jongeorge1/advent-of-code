@@ -1,0 +1,163 @@
+{
+  "name": "Advent of Code",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  // Major-version tags keep intentional compatibility boundaries visible here.
+  // devcontainer-lock.json pins the resolved Feature digests for reproducible builds.
+  "features": {
+    "ghcr.io/devcontainers/features/powershell:2": {
+      "version": "latest",
+      // 'modules' is a comma-separated string, not an array.
+      "modules": "Az"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {
+      "version": "latest"
+    },
+    // 'enableNonRootDocker' was dropped from this feature; the remote user is now added
+    // to the docker group unconditionally, so no option is needed.
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {
+      "version": "latest",
+      "moby": true
+    },
+    // Docker-outside-of-Docker consumes less resources
+    // "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+    //   "version": "latest",
+    //   "moby": true
+    // },
+    "ghcr.io/devcontainers/features/azure-cli:1": {
+      "version": "latest"
+    },
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "username": "vscode"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Default extensions
+        "anthropic.claude-code",
+        "fcrespo82.markdown-table-formatter",
+        "GitHub.vscode-github-actions",
+        "GitHub.vscode-pull-request-github",
+        "GrapeCity.gc-excelviewer",
+        "janisdd.vscode-edit-csv",
+        "mechatroner.rainbow-csv",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode.powershell",
+        "stkb.rewrap",
+        "streetsidesoftware.code-spell-checker",
+
+        // .NET extensions
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "terminal.integrated.profiles.linux": {
+          "Claude Code": {
+            "id": "Claude Code",
+            "title": "Claude Code",
+            "overrideName": true,
+            "icon": "agent",
+            "path": "bash",
+            "args": [
+              "-c",
+              "claude --permission-mode auto"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "initializeCommand": [
+    // Takes advantage of how Windows & Linux resolve paths to executable files to enable
+    // us to run the real 'init.ps1' script in a way that is cross-platform friendly.
+    // On Linux the below will run the file of the same name, whereas under Windows it
+    // will run the 'initialize.cmd' batch script.
+    ".devcontainer/initialize"
+  ],
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  // Optional: give the container a microphone, so that Claude Code's voice dictation works.
+  // Uncomment the 'containerEnv' block below and the '/mnt/wslg' mount at the end of the
+  // 'mounts' array.
+  // Both are needed and each alone is useless. Dictation records through SoX, which the
+  // Dockerfile installs; WSLg publishes a PulseAudio server at '/mnt/wslg/PulseServer';
+  // the mount binds that path in and 'PULSE_SERVER' points SoX at it. Without them SoX installs
+  // happily and then fails with "there is no default audio device configured".
+  //
+  // They stay commented out because '/mnt/wslg' exists only under WSL. A native-Linux host gets
+  // an empty directory and the same missing-device error, and Docker Desktop on macOS refuses to
+  // bind a path outside its file sharing list, which stops the container from starting at all.
+  // "containerEnv": {
+  //   "PULSE_SERVER": "/mnt/wslg/PulseServer"
+  // },
+  "remoteEnv": {
+    "IS_SANDBOX": "1",
+    // Keeps '.claude.json' inside the '.claude' volume (see 'mounts') instead of in $HOME.
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    "PATH": "${containerEnv:PATH}:/home/vscode/.dotnet/tools:/home/vscode/.local/bin",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1"
+  },
+  "remoteUser": "vscode",
+  // Host-home bind mounts (such as the optional SSH key mount below) reference the host home
+  // directory as '${localEnv:HOME}${localEnv:USERPROFILE}'. Normally only one of the two is
+  // set — HOME on macOS/Linux, USERPROFILE on Windows — and unset variables resolve to an
+  // empty string, so the pair concatenates to the right path on either platform. This is the
+  // documented cross-platform idiom; see
+  // https://code.visualstudio.com/remote/advancedcontainers/add-local-file-mount
+  //
+  // Where both happen to be set the two paths concatenate into nonsense. The likeliest cause
+  // is a Windows host launched from Git Bash or msys, which export HOME. Neither case can be
+  // expressed as a conditional here, so the init scripts check on the host and warn instead:
+  // 'init.ps1' for the Windows case, 'init.sh' for the mirror case on macOS/Linux where
+  // USERPROFILE has somehow been exported.
+  "mounts": [
+    // Claude Code state (credentials, settings, memory, plugins, sessions) lives in a named
+    // volume rather than a bind to the host's '.claude'. Sharing with the host broke on
+    // anything that records absolute paths — plugin marketplaces added on a Windows host were
+    // written as 'C:\Users\...' and rejected inside the container, and vice versa.
+    // 'CLAUDE_CONFIG_DIR' in 'remoteEnv' points Claude Code at this folder, which also moves
+    // '.claude.json' inside it, so the one volume holds everything.
+    //
+    // This is a workspace-specific volume, named after the workspace folder, so this project
+    // keeps its own credentials, settings and plugins in isolation. Changing the source
+    // creates an empty volume, so you will need to sign in to Claude Code again.
+    {
+      "source": "${localWorkspaceFolderBasename}-claude",
+      "target": "/home/vscode/.claude",
+      "type": "volume"
+    },
+
+    // Setup persistent volume for additional git worktrees so they survive container rebuilds.
+    {
+      "source": "${localWorkspaceFolderBasename}-worktrees",
+      "target": "/home/vscode/worktrees",
+      "type": "volume"
+    }
+
+    // The optional mounts below must stay last in this array, after the 'worktrees' entry. Each
+    // starts with a comma because it follows an entry that has none, so uncomment the comma
+    // along with the rest of the block.
+
+    // Optional: Mount the WSLg audio path, which gives the container a microphone under WSL.
+    // Uncomment this together with the 'containerEnv' block that sits just before 'remoteEnv'
+    // near the top of this file; the comment there has the detail, and neither half works
+    // without the other.
+    // ,{
+    //   "source": "/mnt/wslg",
+    //   "target": "/mnt/wslg",
+    //   "type": "bind"
+    // }
+
+    // Optional: Mount an SSH private key into the container.
+    // Uncomment and adjust the path if you have a key you want to use (e.g., id_rsa, id_ed25519).
+    // ,{
+    //   "source": "${localEnv:HOME}${localEnv:USERPROFILE}/.ssh/id_rsa",
+    //   "target": "/home/vscode/.ssh/id_rsa",
+    //   "type": "bind"
+    // }
+  ]
+}

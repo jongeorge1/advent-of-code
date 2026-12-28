@@ -9,7 +9,7 @@
         public string Solve(string[] input)
         {
             // First, break up into the components of the input.
-            string[] inputComponents = input.Split(Environment.NewLine + Environment.NewLine);
+            string[] inputComponents = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine);
 
             // We should now have three components
             // 0: rules

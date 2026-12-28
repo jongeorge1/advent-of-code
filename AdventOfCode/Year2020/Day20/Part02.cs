@@ -9,7 +9,7 @@
     {
         public string Solve(string[] input)
         {
-            Tile[] tiles = input.Split(Environment.NewLine + Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
+            Tile[] tiles = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
                 .Select(x => new Tile(x))
                 .ToArray();
 

@@ -9,6 +9,7 @@
         public string Solve(string[] input)
         {
             return input
+                .SelectMany(x => x.Split(['-', ','], StringSplitOptions.RemoveEmptyEntries))
                 .Select(int.Parse)
                 .Chunk(4)
                 .Count(assignment =>

@@ -1,6 +1,5 @@
 namespace AdventOfCode.Year2019;
 
-using System;
 using AdventOfCode;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -54,7 +53,7 @@ public class AoCTestCases
     public void Tests(int day, int part, string input, string expectedResult)
     {
         ISolution solution = SolutionFactory.GetSolution(2019, day, part);
-        string result = solution.Solve(input.Split(Environment.NewLine));
-        Assert.AreEqual(expectedResult, result);
+        string result = solution.Solve(input.Split("\r\n"));
+        Assert.AreEqual(expectedResult.ReplaceLineEndings(), result);
     }
 }

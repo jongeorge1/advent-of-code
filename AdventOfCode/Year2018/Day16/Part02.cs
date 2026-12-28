@@ -1,5 +1,6 @@
 ﻿namespace AdventOfCode.Year2018.Day16
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
 
@@ -7,7 +8,7 @@
     {
         public string Solve(string[] input)
         {
-            (Sample[] Samples, Instruction[] Instructions) data = Parser.Parse(input[0]);
+            (Sample[] Samples, Instruction[] Instructions) data = Parser.Parse(string.Join(Environment.NewLine, input));
 
             IEnumerable<(Sample Sample, Operation[] CandidateOperations)> testResults = data.Samples.Select(x => (x, x.GetMatchingOperations()));
 

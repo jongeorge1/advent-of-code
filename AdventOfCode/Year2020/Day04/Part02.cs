@@ -8,7 +8,7 @@
     {
         public string Solve(string[] input)
         {
-            return input
+            return string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine, StringSplitOptions.RemoveEmptyEntries)
                 .Select(x => new Passport(x))
                 .Count(x => x.IsValid())
                 .ToString();

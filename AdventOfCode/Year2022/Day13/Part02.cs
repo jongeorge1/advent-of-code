@@ -13,7 +13,7 @@
 
         public string Solve(string[] input)
         {
-            var fullInput = input.ToList();
+            var fullInput = input.Where(x => x.Length > 0).ToList();
             fullInput.Add(FirstDividerPacket);
             fullInput.Add(SecondDividerPacket);
 

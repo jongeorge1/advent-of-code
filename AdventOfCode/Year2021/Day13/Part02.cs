@@ -10,8 +10,9 @@
     {
         public string Solve(string[] input)
         {
-            HashSet<(int X, int Y)> dots = new HashSet<(int, int)>(input.Select(x => x.Split(',')).Select(x => (int.Parse(x[0]), int.Parse(x[1]))));
-            List<(string Axis, int Position)> folds = input[1].Split(Environment.NewLine).Select(x => x.Split([' ', '='])).Select(x => (x[^2], int.Parse(x[^1]))).ToList();
+            string[] components = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine);
+            HashSet<(int X, int Y)> dots = new HashSet<(int, int)>(components[0].Split(Environment.NewLine).Select(x => x.Split(',')).Select(x => (int.Parse(x[0]), int.Parse(x[1]))));
+            List<(string Axis, int Position)> folds = components[1].Split(Environment.NewLine).Select(x => x.Split([' ', '='])).Select(x => (x[^2], int.Parse(x[^1]))).ToList();
 
             foreach ((string Axis, int Position) fold in folds)
             {

@@ -16,7 +16,7 @@ public class StateExtensionTests
     [DataRow("#######\r\n#E..G.#\r\n#...#E#\r\n#.G.#G#\r\n#######", 26, new int[0], DisplayName = "Unit below")]
     public void GetAdjacentSpacesTests(string stateInput, int location, int[] expectedResults)
     {
-        var state = State.Parse(stateInput.Split(Environment.NewLine));
+        var state = State.Parse(stateInput.Split("\r\n"));
         MapSpace startLocation = state.Map[location];
         MapSpace[] result = state.GetEmptyAdjacentSpaces(startLocation).ToArray();
 
@@ -32,14 +32,14 @@ public class StateExtensionTests
     [DataRow("#########\r\n#G..G..G#\r\n#.......#\r\n#.......#\r\n#G..E..G#\r\n#.......#\r\n#.......#\r\n#G..G..G#\r\n#########", 3, "#########\r\n#.......#\r\n#..GGG..#\r\n#..GEG..#\r\n#G..G...#\r\n#......G#\r\n#.......#\r\n#.......#\r\n#########")]
     public void RoundTests(string initialState, int numberOfRounds, string expectedState)
     {
-        var state = State.Parse(initialState.Split(Environment.NewLine));
+        var state = State.Parse(initialState.Split("\r\n"));
 
         for (int i = 0; i < numberOfRounds; i++)
         {
             state.Round();
         }
 
-        var expected = State.Parse(expectedState.Split(Environment.NewLine));
+        var expected = State.Parse(expectedState.Split("\r\n"));
 
         Assert.AreEqual(expected.ToString(), state.ToString());
     }

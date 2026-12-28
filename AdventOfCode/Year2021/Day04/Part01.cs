@@ -8,9 +8,11 @@
     {
         public string Solve(string[] input)
         {
-            int[] numbers = input[0].Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
+            string[] segments = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
 
-            Board[] boards = input[1..].Select(x => new Board(x)).ToArray();
+            int[] numbers = segments[0].Split(',', StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToArray();
+
+            Board[] boards = segments[1..].Select(x => new Board(x)).ToArray();
 
             foreach (int draw in numbers)
             {

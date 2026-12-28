@@ -14,7 +14,7 @@
             if (MemoryExtensions.Equals(input[0][0..4], "TEST"))
             {
                 maxCoordinate = 20;
-                input = input[4..];
+                input = [input[0][4..], .. input[1..]];
             }
 
             List<Sensor> sensors = Sensor.BuildSensors(input);

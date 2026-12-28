@@ -14,7 +14,7 @@ public class Part02 : ISolution
         // to reduce the worry counts without affecting whether or not it's divisible by any of those primes.
         // Fortunately, maths comes to the rescue; we can do this by taking the modulo of the worry number by
         // the lowest common multiple of all the divisors.
-        Monkey[] monkeys = input.Select(x => new Monkey(x)).ToArray();
+        Monkey[] monkeys = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine).Select(x => new Monkey(x)).ToArray();
 
         long lowestCommonMultipleOfAllDivisors = Numeric.LeastCommonMultiple(monkeys.Select(x => (long)x.TestDivisor));
         Func<long, long> stressManagementStrategy = input => input % lowestCommonMultipleOfAllDivisors;

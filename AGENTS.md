@@ -1,0 +1,126 @@
+# Agent Instructions
+
+Jonathan's solutions to the [Advent of Code](https://adventofcode.com/) puzzles, 2015 onwards, in C#. The years were originally in separate repos (some JavaScript, some .NET) and have mostly been combined here. Everything in this repo is now .NET.
+
+## Do not solve the puzzles
+
+**Never write code that solves, or partly solves, an Advent of Code problem.** Solving them is the point of the project, and that is for the user to do. This applies to all years, including unfinished days and failing tests.
+
+| Area | What you may do |
+|---|---|
+| Scaffolding: stub classes, test cases, benchmarks, `input.txt` placeholders, `.csproj` entries | Write freely when asked to set up a day or year |
+| Infrastructure: `Program.cs`, `SolutionFactory.cs`, test methods, benchmark harness, build and dev container config | Change when asked |
+| Solutions: `PartNN.cs` and any other solution code under `YearYYYY/` (e.g. `Garden.cs`, `IntCodeVm/`) | Never edit, other than to create the initial stubs. This includes bug fixes, refactoring and style fixes. The one exception is a mechanical fix the user explicitly asks for (such as input parsing or newline handling) that leaves the solving logic alone |
+| `AdventOfCode/Helpers` | Add or change a helper only when the user explicitly requests that helper. Never do so on your own initiative or as a route to solving a puzzle |
+
+- Explain failures, review solutions or give hints only when explicitly asked. Even then, discuss; don't edit the solution.
+- Don't volunteer algorithms, optimisations or spoilers, including in code comments, test names or summaries.
+- If a test fails because of solution code, report it and stop. Never change an expected result to make a test pass.
+
+## Git workflow
+
+Work directly on `main`. Don't create feature branches or worktrees unless specifically asked; this overrides any default to branch first. If a worktree is requested, create it in `/home/vscode/worktrees`.
+
+## Structure
+
+- `AdventOfCode/`: console runner, solutions, helpers and MSTest tests, all in one project (assembly name `aoc`).
+  - `YearYYYY/DayDD/`: `Part01.cs`, `Part02.cs`, `input.txt`, and sometimes supporting types or extra tests.
+  - `YearYYYY/AoCTestCases.cs`: the example tests for the whole year.
+  - `Helpers/`: general-purpose code shared across years (grids, directions, number theory, parsing).
+- `AdventOfCode.Benchmarks/`: BenchmarkDotNet project with one `YearYYYY.cs` per year.
+
+Each part implements `ISolution` (`string Solve(string[] input)`), taking the input as lines and returning the answer as a string. `SolutionFactory` finds it by reflection, so the name must be exactly `AdventOfCode.YearYYYY.DayDD.PartNN`, with a public parameterless constructor.
+
+Things that look wrong but are expected:
+
+- Years are incomplete. Missing days, and stubs returning `string.Empty`, are simply unsolved.
+- 2018 day 10 and 2021 day 7 were solved in Excel (`.xlsx`) and have no code.
+- Day 25 traditionally has only one part, so `Part02.cs` may be missing. 2025 has 12 days, not 25.
+- Some solutions use different parameters for the example (such as grid size). These tests put a `TEST` marker at the start of the input, which the solution checks for.
+
+## Scaffolding a new day
+
+The user supplies the puzzle examples and their own input. Don't fetch anything from adventofcode.com; use placeholders for whatever is missing. Use 2025 as the model.
+
+1. Create `Part01.cs` and `Part02.cs` in `AdventOfCode/YearYYYY/DayDD/`, containing only the stub:
+
+   ```csharp
+   namespace AdventOfCode.Year2025.Day12;
+
+   using AdventOfCode;
+
+   public class Part01 : ISolution
+   {
+       public string Solve(string[] input)
+       {
+           return string.Empty;
+       }
+   }
+   ```
+
+2. Create `input.txt` in the same folder, empty if the user hasn't supplied the input. Never overwrite one that has content.
+3. Add an entry for `input.txt` to `AdventOfCode.csproj`. There is no wildcard, and the runner and benchmarks can't find the file without it:
+
+   ```xml
+   <None Update="Year2025\Day12\input.txt">
+     <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+   </None>
+   ```
+
+4. Add `DataRow`s (day, part, input, expected result) to the year's `AoCTestCases.cs`, in day and part order. Use `\r\n` between input lines:
+
+   ```csharp
+   [DataRow(12, 1, "line 1\r\nline 2", "42", DisplayName = "Day 12, Part 1 - Example")]
+   ```
+
+   Where there is no example yet, use `""` for both input and expected result. This passes against the stub.
+5. Add a `[MemoryDiagnoser]` class named `YearYYYYDayDD`, deriving from `BenchmarkBase`, to `AdventOfCode.Benchmarks/YearYYYY.cs`. `BenchmarkBase` creates both parts, so it throws if either class is missing.
+
+For a new year, also create `AoCTestCases.cs` (with the year updated in its `SolutionFactory.GetSolution` call) and the benchmarks file.
+
+Test cases generally come from the puzzle pages. The user sometimes adds their own for edge cases, so don't remove tests that aren't in the puzzle text.
+
+## Commands
+
+Run from the repo root unless stated otherwise.
+
+```bash
+dotnet build
+
+# Tests: one year, or one day within a year
+dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025"
+dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025&Name~Day 12"
+
+# Run against input.txt: year day part [executions]. More than one execution reports timings
+dotnet run --project AdventOfCode -c Release -- 2025 12 1
+
+# Benchmark a day. Must run from the output folder, as input paths are relative to the working directory
+dotnet build -c Release
+cd AdventOfCode.Benchmarks/bin/Release/net9.0 && dotnet AdventOfCode.Benchmarks.dll 2025 12
+```
+
+- Prefer filtered test runs: some tests in 2016, 2020, 2021 and 2024 are slow, taking from tens of seconds to minutes.
+- The day filter matches the `DisplayName` set on each `DataRow`, but through the `Name` property; filtering on `DisplayName` matches nothing. Older years don't all set one, so filter by year instead.
+
+## Newlines
+
+The code runs on both Windows and Linux (including the dev container):
+
+- Example inputs use `\r\n`, and tests split them on a literal `"\r\n"`. Don't use `Environment.NewLine` for this; it breaks on Linux.
+- Solutions receive rows, including blank ones. Those that need blank-line-separated blocks join the rows with `Environment.NewLine`, then split on two of them.
+
+## Known test failures
+
+These also fail with Windows newlines, and look like unfinished solutions or solving faults (not all have been investigated). Leave them for the user:
+
+- 2022 day 15 part 2: gives different answers from run to run, so it sometimes passes.
+- 2023 day 10 part 2 (one example) and day 19 part 2.
+- 2024 day 18 part 2: did not finish within 60 seconds and may never finish, so running all of 2024 or the whole suite can appear to hang. Exclude it with `--filter "FullyQualifiedName~Year2024&Name!~Day 18, Part 2"`.
+- 2024 day 21 part 2.
+- 2025 day 10 part 2 (four examples).
+
+Any other failure is new.
+
+## Code style
+
+StyleCop and `.editorconfig` apply. Existing code has warnings; don't add new ones. In new files, use file-scoped namespaces with `using` directives inside the namespace, `this.` for instance members, and explicit types unless the type is apparent.

@@ -15,7 +15,7 @@
             string instructionsInput = breakPoint == -1 ? string.Empty : input.Substring(breakPoint + 4);
 
             // Use a regex to build up the samples
-            var sampleRegex = new Regex(@"Before: \[(\d+), (\d+), (\d+), (\d+)]\r\n(\d+) (\d+) (\d+) (\d+)\r\nAfter:  \[(\d+), (\d+), (\d+), (\d+)\]");
+            var sampleRegex = new Regex(@"Before: \[(\d+), (\d+), (\d+), (\d+)]\r?\n(\d+) (\d+) (\d+) (\d+)\r?\nAfter:  \[(\d+), (\d+), (\d+), (\d+)\]");
             MatchCollection sampleMatches = sampleRegex.Matches(samplesInput);
 
             var samples = new List<Sample>(sampleMatches.Count);

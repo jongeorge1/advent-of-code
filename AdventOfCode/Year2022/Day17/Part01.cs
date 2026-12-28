@@ -42,7 +42,7 @@
             playSpace[0] = 127;
 
             int jetPatternIndex = 0;
-            int jetPatternLength = input.Length;
+            int jetPatternLength = input[0].Length;
 
             int stonesDropped = 0;
             int currentMaxHeight = 0;

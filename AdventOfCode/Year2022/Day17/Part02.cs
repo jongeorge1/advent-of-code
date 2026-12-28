@@ -42,7 +42,7 @@
             var seenStates = new Dictionary<PlaySpaceState, (int MaxHeight, int StonesDropped)>();
 
             short jetPatternIndex = 0;
-            short jetPatternLength = (short)input.Length;
+            short jetPatternLength = (short)input[0].Length;
 
             int stonesDropped = 0;
             int currentMaxHeight = 0;

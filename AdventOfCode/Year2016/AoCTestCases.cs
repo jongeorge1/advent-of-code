@@ -1,6 +1,5 @@
 namespace AdventOfCode.Year2016;
 
-using System;
 using AdventOfCode;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -52,7 +51,7 @@ public class AoCTestCases
     public void Tests(int day, int part, string input, string expectedResult)
     {
         ISolution solution = SolutionFactory.GetSolution(2016, day, part);
-        string result = solution.Solve(input.Split(Environment.NewLine));
+        string result = solution.Solve(input.Split("\r\n"));
         Assert.AreEqual(expectedResult, result);
     }
 }

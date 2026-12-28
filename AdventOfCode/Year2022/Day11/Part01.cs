@@ -1,5 +1,6 @@
 ﻿namespace AdventOfCode.Year2022.Day11
 {
+    using System;
     using System.Linq;
     using AdventOfCode;
 
@@ -7,7 +8,7 @@
     {
         public string Solve(string[] input)
         {
-            Monkey[] monkeys = input.Select(x => new Monkey(x)).ToArray();
+            Monkey[] monkeys = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine).Select(x => new Monkey(x)).ToArray();
 
             for (int round = 0; round < 20; ++round)
             {

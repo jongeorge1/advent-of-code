@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 
 public static class Program
 {
@@ -15,15 +14,12 @@ public static class Program
         int day = int.Parse(args[1]);
         int part = int.Parse(args[2]);
         int executions = args.Length > 3 ? int.Parse(args[3]) : 1;
-        string[] data = args.Length > 4 ? args[4].Split(Environment.NewLine) : new string[0];
+        string[] data = args.Length > 4 ? args[4].ReplaceLineEndings().Split(Environment.NewLine) : new string[0];
 
         // Load the data
         if (data.Length == 0)
         {
-            var locationUri = new UriBuilder(Assembly.GetExecutingAssembly().Location!);
-            string location = Uri.UnescapeDataString(locationUri.Path);
-            string locationDirectory = Path.GetDirectoryName(location)!;
-            string inputFileName = Path.Combine(locationDirectory, $"Year{year.ToString("D4")}", $"Day{day:D2}", "input.txt");
+            string inputFileName = Path.Combine(AppContext.BaseDirectory, $"Year{year.ToString("D4")}", $"Day{day:D2}", "input.txt");
             data = File.ReadAllLines(inputFileName);
         }
 

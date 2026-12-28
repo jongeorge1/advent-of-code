@@ -8,7 +8,7 @@
     {
         public string Solve(string[] input)
         {
-            var inputs = input.ToList();
+            var inputs = input.Where(x => x.Length > 0).ToList();
             int infectionIndex = inputs.IndexOf("Infection:");
 
             string[] immuneSystem = inputs.Skip(1).Take(infectionIndex - 1).ToArray();

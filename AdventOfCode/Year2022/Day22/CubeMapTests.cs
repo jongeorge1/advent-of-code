@@ -21,7 +21,7 @@ public class CubeMapTests
     ////11        ..C...#.11
     ////  0123456789012345
 
-    private static readonly string[] TestMapData = "        ...#\r\n        .#..\r\n        #...\r\n        ....\r\n...#.......#\r\n........#...\r\n..#....#....\r\n..........#.\r\n        ...#....\r\n        .....#..\r\n        .#......\r\n        ......#.".Split(Environment.NewLine);
+    private static readonly string[] TestMapData = "        ...#\r\n        .#..\r\n        #...\r\n        ....\r\n...#.......#\r\n........#...\r\n..#....#....\r\n..........#.\r\n        ...#....\r\n        .....#..\r\n        .#......\r\n        ......#.".Split("\r\n");
 
     [TestMethod]
     public void BuildMap()

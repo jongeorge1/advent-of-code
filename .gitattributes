@@ -52,3 +52,12 @@
 #*.props     merge=binary
 #*.filters   merge=binary
 #*.vcxitems  merge=binary
+
+###############################################################################
+# Dev container scripts run inside Linux (or via cmd/PowerShell on a Windows
+# host), so their line endings must not follow the host's default.
+###############################################################################
+*.sh                       text eol=lf
+.devcontainer/initialize   text eol=lf
+*.cmd                      text eol=crlf
+*.ps1                      text eol=crlf

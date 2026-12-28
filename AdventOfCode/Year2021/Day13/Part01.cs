@@ -9,8 +9,9 @@
     {
         public string Solve(string[] input)
         {
-            List<(int X, int Y)> dots = input.Select(x => x.Split(',')).Select(x => (int.Parse(x[0]), int.Parse(x[1]))).ToList();
-            List<(string Axis, int Position)> folds = input[1].Split(Environment.NewLine).Select(x => x.Split([' ', '='])).Select(x => (x[^2], int.Parse(x[^1]))).ToList();
+            string[] components = string.Join(Environment.NewLine, input).Split(Environment.NewLine + Environment.NewLine);
+            List<(int X, int Y)> dots = components[0].Split(Environment.NewLine).Select(x => x.Split(',')).Select(x => (int.Parse(x[0]), int.Parse(x[1]))).ToList();
+            List<(string Axis, int Position)> folds = components[1].Split(Environment.NewLine).Select(x => x.Split([' ', '='])).Select(x => (x[^2], int.Parse(x[^1]))).ToList();
 
             // We're only doing one fold.
             HashSet<(int, int)> results = [];
