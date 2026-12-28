@@ -1,0 +1,114 @@
+# Advent of Code
+
+My solutions to the [Advent of Code](https://adventofcode.com/) puzzles, from 2015 onwards, in C# on .NET 10.
+
+I originally kept each year in its own repository, some in JavaScript and some in .NET. Most of that work is now combined here, but not all of it: see [Status](#status) for what's missing.
+
+## What's here
+
+| Location | Contents |
+|---|---|
+| `AdventOfCode/YearYYYY/DayDD/` | The solution to each part (`Part01.cs`, `Part02.cs`), my puzzle input (`input.txt`) and any supporting code |
+| `AdventOfCode/YearYYYY/AoCTestCases.cs` | Tests for that year, mostly the examples from the puzzle pages plus a few edge cases of my own |
+| `AdventOfCode/Helpers/` | Code shared between puzzles, such as grids, directions and number theory |
+| `AdventOfCode.Benchmarks/` | Benchmarks for each day |
+
+## Running it
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download), or you can open the repository in its dev container.
+
+```bash
+# Run a solution against its input.txt: year, day, part
+dotnet run --project AdventOfCode -c Release -- 2024 1 1
+
+# Run a year's tests
+dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025"
+```
+
+In VS Code, the **Run AoC solution** launch profile asks for the year, day and part, and defaults to today's puzzle.
+
+To run a day's benchmarks:
+
+```bash
+dotnet build -c Release
+cd AdventOfCode.Benchmarks/bin/Release/net10.0
+dotnet AdventOfCode.Benchmarks.dll 2024 1
+```
+
+A few tests are known to fail, and one 2024 test never seems to finish, so avoid running the whole suite at once. The details are in [AGENTS.md](AGENTS.md#known-test-failures).
+
+## Status
+
+As of December 2026. "Solved" means solved on the Advent of Code website, whether or not the solution is in this repository.
+
+| Year | Puzzles | Solved | Solution here | Solution missing | Not solved |
+|---|--:|--:|--:|--:|--:|
+| 2015 | 49 | 49 | 49 | 0 | 0 |
+| 2016 | 49 | 49 | 49 | 0 | 0 |
+| 2017 | 49 | 49 | 5 | 44 | 0 |
+| 2018 | 49 | 49 | 48 | 1 | 0 |
+| 2019 | 49 | 40 | 24 | 16 | 9 |
+| 2020 | 49 | 49 | 48 | 1 | 0 |
+| 2021 | 49 | 46 | 46 | 0 | 3 |
+| 2022 | 49 | 49 | 49 | 0 | 0 |
+| 2023 | 49 | 37 | 35 | 2 | 12 |
+| 2024 | 49 | 41 | 41 | 0 | 8 |
+| 2025 | 23 | 20 | 19 | 1 | 3 |
+| 2026 | 23 | 0 | 0 | 0 | 23 |
+| **Total** | **536** | **478** | **413** | **65** | **58** |
+
+Each cell below shows part 1, then part 2.
+
+| Symbol | Meaning |
+|:-:|---|
+| ✅ | Solved, and the solution is here |
+| 📊 | Solved in Excel; the workbook is here |
+| 📦 | Solved, but the solution here is missing or incomplete |
+| 🚧 | Not solved, but there's some code here |
+| ⬜ | Not solved |
+| ➖ | No puzzle |
+
+| Day | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|--:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 2 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 3 | ✅✅ | ✅✅ | ✅📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 4 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 5 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 6 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 7 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | 📊📊 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 8 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 9 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 10 | ✅✅ | ✅✅ | 📦📦 | 📊📊 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅🚧 | ⬜⬜ |
+| 11 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | 📦⬜ | ⬜⬜ |
+| 12 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜➖ | ⬜➖ |
+| 13 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |  |  |
+| 14 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |  |  |
+| 15 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |  |  |
+| 16 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | 📦📦 | ✅✅ |  |  |
+| 17 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |  |  |
+| 18 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |  |  |
+| 19 | ✅✅ | ✅✅ | 📦📦 | ✅📦 | 📦⬜ | ✅✅ | ✅✅ | ✅✅ | ✅🚧 | ✅✅ |  |  |
+| 20 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦📦 | ✅📦 | ✅✅ | ✅✅ | ⬜⬜ | ✅✅ |  |  |
+| 21 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ⬜⬜ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ | ✅🚧 |  |  |
+| 22 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ⬜⬜ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ | ⬜⬜ |  |  |
+| 23 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ⬜⬜ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ | ⬜⬜ |  |  |
+| 24 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | 📦⬜ | ✅✅ | 🚧⬜ | ✅✅ | ⬜⬜ | ⬜⬜ |  |  |
+| 25 | ✅➖ | ✅➖ | 📦➖ | ✅➖ | ⬜➖ | ✅➖ | ⬜➖ | ✅➖ | ⬜➖ | ⬜➖ |  |  |
+
+The final day of each event has no second puzzle: its last star is awarded for collecting all the others. That's day 25 up to 2024, and day 12 in 2025. I've assumed 2026 works the same way.
+
+## How Claude is used
+
+I use [Claude Code](https://claude.com/claude-code) to look after the project, but **solving the puzzles is my job**. The rules I've set are:
+
+- **No solving.** Claude never writes code that solves a puzzle, or part of one.
+- **Scaffolding is fine.** When I ask, it can set up a new day: empty solution classes, tests, benchmarks and project entries.
+- **Hands off solutions.** It doesn't edit them, except for mechanical fixes I explicitly ask for, such as input parsing, that leave the solving logic alone.
+- **No spoilers.** It gives hints, reviews or explanations only when I ask.
+- **Shared helpers only on request.** It adds or changes them only when I ask for that specific helper.
+- **Tests stay honest.** It never changes an expected result to make a test pass.
+- **I supply the puzzle data.** It doesn't fetch anything from the Advent of Code website.
+- **Work happens on `main`.** No branches or worktrees unless I ask.
+
+The full instructions are in [AGENTS.md](AGENTS.md).

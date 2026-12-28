@@ -33,7 +33,7 @@ Each part implements `ISolution` (`string Solve(string[] input)`), taking the in
 
 Things that look wrong but are expected:
 
-- Years are incomplete. Missing days, and stubs returning `string.Empty`, are simply unsolved.
+- Years are incomplete. Missing days, and stubs returning `string.Empty`, are either unsolved or were solved elsewhere and not copied here. The status table in `README.md` shows which.
 - 2018 day 10 and 2021 day 7 were solved in Excel (`.xlsx`) and have no code.
 - Day 25 traditionally has only one part, so `Part02.cs` may be missing. 2025 has 12 days, not 25.
 - Some solutions use different parameters for the example (such as grid size). These tests put a `TEST` marker at the start of the input, which the solution checks for.
@@ -81,6 +81,8 @@ The user supplies the puzzle examples and their own input. Don't fetch anything 
 For a new year, also create `AoCTestCases.cs` (with the year updated in its `SolutionFactory.GetSolution` call) and the benchmarks file.
 
 Test cases generally come from the puzzle pages. The user sometimes adds their own for edge cases, so don't remove tests that aren't in the puzzle text.
+
+When the user says a part is solved, or adds a missing solution, update both status tables in `README.md`.
 
 ## Commands
 
