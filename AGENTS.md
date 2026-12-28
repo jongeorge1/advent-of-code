@@ -73,6 +73,8 @@ The user supplies the puzzle examples and their own input. Don't fetch anything 
    [DataRow(12, 1, "line 1\r\nline 2", "42", DisplayName = "Day 12, Part 1 - Example")]
    ```
 
+   Give each `DataRow` a unique `DisplayName`, numbering them where a part has several examples ("Example 1", "Example 2").
+
    Where there is no example yet, use `""` for both input and expected result. This passes against the stub.
 5. Add a `[MemoryDiagnoser]` class named `YearYYYYDayDD`, deriving from `BenchmarkBase`, to `AdventOfCode.Benchmarks/YearYYYY.cs`. `BenchmarkBase` creates both parts, so it throws if either class is missing.
 

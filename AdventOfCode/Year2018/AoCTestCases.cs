@@ -74,7 +74,7 @@ public class AoCTestCases
     {
         ISolution solution = SolutionFactory.GetSolution(2018, day, part);
         string result = solution.Solve(input.Split("\r\n"));
-        Assert.AreEqual(result, expectedResult);
+        Assert.AreEqual(expectedResult, result);
     }
 
     [TestMethod]
@@ -82,7 +82,7 @@ public class AoCTestCases
     {
         var solution = new Year2018.Day06.Part02();
         string result = solution.Solve("1, 1\r\n1, 6\r\n8, 3\r\n3, 4\r\n5, 5\r\n8, 9".Split("\r\n"), 32);
-        Assert.AreEqual(result, "16");
+        Assert.AreEqual("16", result);
     }
 
     [TestMethod]
@@ -90,7 +90,7 @@ public class AoCTestCases
     {
         var solution = new AdventOfCode.Year2018.Day07.Part02();
         string result = solution.Solve("Step C must be finished before step A can begin.\r\nStep C must be finished before step F can begin.\r\nStep A must be finished before step B can begin.\r\nStep A must be finished before step D can begin.\r\nStep B must be finished before step E can begin.\r\nStep D must be finished before step E can begin.\r\nStep F must be finished before step E can begin.".Split("\r\n"), 2, 0);
-        Assert.AreEqual(result, "15");
+        Assert.AreEqual("15", result);
     }
 
     [TestMethod]
@@ -104,6 +104,6 @@ public class AoCTestCases
     {
         var solution = new AdventOfCode.Year2018.Day09.Part01();
         long result = solution.Solve(players, lastMarble);
-        Assert.AreEqual(result, expectedHighScore);
+        Assert.AreEqual(expectedHighScore, result);
     }
 }

@@ -12,8 +12,8 @@ public class StateExtensionTests
     [DataRow("#######\r\n#E..G.#\r\n#...#.#\r\n#.G.#G#\r\n#######", 8, new[] { 9, 15 }, DisplayName = "Walls above/left")]
     [DataRow("#######\r\n#E..G.#\r\n#...#.#\r\n#.G.#G#\r\n#######", 11, new[] { 10, 12 }, DisplayName = "Walls above/below")]
     [DataRow("#######\r\n#E..G.#\r\n#...#.#\r\n#.G.#G#\r\n#######", 26, new[] { 19 }, DisplayName = "Walls above/left/right")]
-    [DataRow("#######\r\n#E..G.#\r\n#...#.#\r\n#.G.#G#\r\n#######", 16, new[] { 9, 15, 17 }, DisplayName = "Unit below")]
-    [DataRow("#######\r\n#E..G.#\r\n#...#E#\r\n#.G.#G#\r\n#######", 26, new int[0], DisplayName = "Unit below")]
+    [DataRow("#######\r\n#E..G.#\r\n#...#.#\r\n#.G.#G#\r\n#######", 16, new[] { 9, 15, 17 }, DisplayName = "Unit below 1")]
+    [DataRow("#######\r\n#E..G.#\r\n#...#E#\r\n#.G.#G#\r\n#######", 26, new int[0], DisplayName = "Unit below 2")]
     public void GetAdjacentSpacesTests(string stateInput, int location, int[] expectedResults)
     {
         var state = State.Parse(stateInput.Split("\r\n"));
