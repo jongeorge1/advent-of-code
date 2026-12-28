@@ -117,7 +117,7 @@ dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025&Name~Day 12"
 # Year and day also accept "today". The VS Code launch profile "Run AoC solution" prompts for all three
 dotnet run --project AdventOfCode -c Release -- 2025 12 1
 
-# Benchmark a day: year day [part]
+# Benchmark a day: year day [part]. Accepts "today" too, and has its own launch profile, "Benchmark AoC solution"
 dotnet run --project AdventOfCode.Benchmarks -c Release -- 2025 12
 ```
 

@@ -10,10 +10,22 @@
       "args": ["${input:year}", "${input:day}", "${input:part}"],
       "cwd": "${workspaceFolder}",
       "console": "integratedTerminal"
+    },
+    {
+      // Uses a Release build with no debugger attached, as a Debug build or debugger would distort the timings.
+      "name": "Benchmark AoC solution",
+      "type": "coreclr",
+      "request": "launch",
+      "noDebug": true,
+      "preLaunchTask": "build AdventOfCode.Benchmarks (Release)",
+      "program": "${workspaceFolder}/AdventOfCode.Benchmarks/bin/Release/net10.0/AdventOfCode.Benchmarks.dll",
+      "args": ["${input:year}", "${input:day}", "${input:benchmarkPart}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
     }
   ],
   "inputs": [
-    // 'today' is resolved by Program.cs, because input defaults can't be calculated here.
+    // 'today' is resolved by each project's Program.cs, because input defaults can't be calculated here.
     {
       "id": "year",
       "type": "promptString",
@@ -32,6 +44,13 @@
       "description": "Part",
       "options": ["1", "2"],
       "default": "1"
+    },
+    {
+      "id": "benchmarkPart",
+      "type": "pickString",
+      "description": "Part",
+      "options": ["both", "1", "2"],
+      "default": "both"
     }
   ]
 }

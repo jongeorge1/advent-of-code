@@ -27,7 +27,7 @@ dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025"
 
 To run a solution, you first need to add your own [puzzle input](#puzzle-inputs). The tests don't need it.
 
-In VS Code, the **Run AoC solution** launch profile asks for the year, day and part, and defaults to today's puzzle.
+In VS Code, the **Run AoC solution** launch profile asks for the year, day and part, and defaults to today's puzzle. **Benchmark AoC solution** does the same for benchmarks, and can run both parts.
 
 To run a day's benchmarks (add `1` or `2` at the end for a single part):
 

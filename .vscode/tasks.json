@@ -9,6 +9,15 @@
       "problemMatcher": "$msCompile",
       "group": "build",
       "presentation": { "reveal": "silent" }
+    },
+    {
+      "label": "build AdventOfCode.Benchmarks (Release)",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/AdventOfCode.Benchmarks/AdventOfCode.Benchmarks.csproj", "-c", "Release"],
+      "problemMatcher": "$msCompile",
+      "group": "build",
+      "presentation": { "reveal": "silent" }
     }
   ]
 }
