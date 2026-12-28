@@ -10,8 +10,10 @@ public static class Program
 {
     private static void Main(string[] args)
     {
-        int year = int.Parse(args[0]);
-        int day = int.Parse(args[1]);
+        // Puzzles unlock at midnight US Eastern time (UTC-5 in December), so "today" means the date there.
+        DateTime today = DateTime.UtcNow.AddHours(-5);
+        int year = args[0] == "today" ? today.Year : int.Parse(args[0]);
+        int day = args[1] == "today" ? today.Day : int.Parse(args[1]);
         int part = int.Parse(args[2]);
         int executions = args.Length > 3 ? int.Parse(args[3]) : 1;
         string[] data = args.Length > 4 ? args[4].ReplaceLineEndings().Split(Environment.NewLine) : new string[0];

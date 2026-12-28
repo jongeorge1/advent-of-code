@@ -92,6 +92,7 @@ dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025"
 dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025&Name~Day 12"
 
 # Run against input.txt: year day part [executions]. More than one execution reports timings
+# Year and day also accept "today". The VS Code launch profile "Run AoC solution" prompts for all three
 dotnet run --project AdventOfCode -c Release -- 2025 12 1
 
 # Benchmark a day. Must run from the output folder, as input paths are relative to the working directory

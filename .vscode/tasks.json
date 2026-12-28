@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build AdventOfCode",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["build", "${workspaceFolder}/AdventOfCode/AdventOfCode.csproj", "-c", "Debug"],
+      "problemMatcher": "$msCompile",
+      "group": "build",
+      "presentation": { "reveal": "silent" }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run AoC solution",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build AdventOfCode",
+      "program": "${workspaceFolder}/AdventOfCode/bin/Debug/net9.0/aoc.dll",
+      "args": ["${input:year}", "${input:day}", "${input:part}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    // 'today' is resolved by Program.cs, because input defaults can't be calculated here.
+    {
+      "id": "year",
+      "type": "promptString",
+      "description": "Year (e.g. 2025), or 'today' for the current year",
+      "default": "today"
+    },
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day (e.g. 12), or 'today' for the current day",
+      "default": "today"
+    },
+    {
+      "id": "part",
+      "type": "pickString",
+      "description": "Part",
+      "options": ["1", "2"],
+      "default": "1"
+    }
+  ]
+}
