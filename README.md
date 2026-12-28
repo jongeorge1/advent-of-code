@@ -118,7 +118,7 @@ I use [Claude Code](https://claude.com/claude-code) to look after the project, b
 - **No spoilers.** It gives hints, reviews or explanations only when I ask.
 - **Shared helpers only on request.** It adds or changes them only when I ask for that specific helper.
 - **Tests stay honest.** It never changes an expected result to make a test pass.
-- **I supply the puzzle data.** It doesn't fetch anything from the Advent of Code website, and never commits or deletes my inputs.
+- **It only downloads puzzle data when I ask.** When setting up a day, it can fetch that day's puzzle page and my input from the Advent of Code website. It never submits answers, and never commits or deletes my inputs.
 - **Work happens on `main`.** No branches or worktrees unless I ask.
 
 The full instructions are in [AGENTS.md](AGENTS.md).

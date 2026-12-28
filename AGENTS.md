@@ -58,7 +58,14 @@ Backups are in `/home/vscode/worktrees/aoc-backup/`, a Docker volume that surviv
 
 ## Scaffolding a new day
 
-The user supplies the puzzle examples and their own input. Don't fetch anything from adventofcode.com; use placeholders for whatever is missing. Use 2025 as the model.
+The user may supply the puzzle examples and their own input, or ask you to download them. Use placeholders for whatever is missing, such as part 2 before part 1 is solved. Use 2025 as the model.
+
+When downloading from adventofcode.com:
+
+- Only do so when the user asks for a day to be set up, or for its part 2 example once part 1 is solved. Fetch only that day's puzzle page and input, and don't fetch an input that is already on disk.
+- Never submit an answer. The user does that on the site.
+- The input needs the user's session cookie. Ask for it if you don't have it, preferably as the path of a private file outside the repo. Send it only to adventofcode.com, keep it out of command lines and output, never write it to the repo or memory, and delete any temporary copy.
+- Take only the examples and expected results from the page. Don't copy puzzle text into the repo, or summarise or hint at the puzzle.
 
 1. Create `Part01.cs` and `Part02.cs` in `AdventOfCode/YearYYYY/DayDD/`, containing only the stub:
 
