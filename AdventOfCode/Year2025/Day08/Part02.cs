@@ -10,11 +10,14 @@ public class Part02 : ISolution
 {
     public string Solve(string[] input)
     {
-        List<(int X, int Y, int Z)> junctionBoxes = [..input.Select(r =>
-        {
-            string[] components = r.Split(",");
-            return (int.Parse(components[0]), int.Parse(components[1]), int.Parse(components[2]));
-        })];
+        List<(int X, int Y, int Z)> junctionBoxes =
+        [
+            .. input.Select(r =>
+            {
+                string[] components = r.Split(",");
+                return (int.Parse(components[0]), int.Parse(components[1]), int.Parse(components[2]));
+            }),
+        ];
 
         List<List<(int X, int Y, int Z)>> circuits = [];
         List<((int X, int Y, int Z) Left, (int X, int Y, int Z) Right, double Distance)> distances = BuildDistances(junctionBoxes);
@@ -27,7 +30,8 @@ public class Part02 : ISolution
             ++currentDistanceIndex;
             ((int X, int Y, int Z) left, (int X, int Y, int Z) right, _) = distances[currentDistanceIndex];
             WireUp(circuits, left, right);
-        } while(circuits.Count != 1 || circuits.FirstOrDefault()?.Count != junctionBoxes.Count);
+        }
+        while (circuits.Count != 1 || circuits.FirstOrDefault()?.Count != junctionBoxes.Count);
 
         // Which pair caused the end?
         ((int X, int Y, int Z) finalLeft, (int X, int Y, int Z) finalRight, _) = distances[currentDistanceIndex];

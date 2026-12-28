@@ -9,11 +9,14 @@ public class Part01 : ISolution
 {
     public string Solve(string[] input)
     {
-        (long X, long Y)[] coordinates = [.. input.Select(row =>
-        {
-            long[] parts = [.. row.Split(',').Select(long.Parse)];
-            return (parts[0], parts[1]);
-        })];
+        (long X, long Y)[] coordinates =
+        [
+            .. input.Select(row =>
+            {
+                long[] parts = [.. row.Split(',').Select(long.Parse)];
+                return (parts[0], parts[1]);
+            }),
+        ];
 
         long largestArea = 0;
 

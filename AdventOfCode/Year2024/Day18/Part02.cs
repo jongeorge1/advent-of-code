@@ -17,13 +17,16 @@ public class Part02 : ISolution
 
         input = isTest ? input[1..] : input;
 
-        (int X, int Y)[] corruptedLocations = [..input.Select(line =>
-        {
-            string[] parts = line.Split(',');
-            int x = int.Parse(parts[0]);
-            int y = int.Parse(parts[1]);
-            return (x, y);
-        })];
+        (int X, int Y)[] corruptedLocations =
+        [
+            .. input.Select(line =>
+            {
+                string[] parts = line.Split(',');
+                int x = int.Parse(parts[0]);
+                int y = int.Parse(parts[1]);
+                return (x, y);
+            }),
+        ];
 
         // We can safely start at byte 1024 as we found a path to the exit... to avoid being lazy, testing all the locations in
         // sequence and taking forever, we will do a binary search. We'll need to test values in pairs. I did have a cache here,

@@ -5,15 +5,15 @@
 
     public class Part02 : ISolution
     {
-        public string Solve(string[] data)
+        public string Solve(string[] input)
         {
-            bool testMode = data.Length < 100;
+            bool testMode = input.Length < 100;
             int width = testMode ? 2 : 25;
             int height = testMode ? 2 : 6;
 
             int layerSize = width * height;
 
-            char[][] layers = data[0]
+            char[][] layers = input[0]
                 .ToCharArray()
                 .Select((layer, index) => (index, layer))
                 .GroupBy(pixel => pixel.index / layerSize)

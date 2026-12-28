@@ -88,11 +88,14 @@ public class Part02 : ISolution
 
     private static (long X, long Y)[] ParseInput(string[] input)
     {
-        return [.. input.Select(row =>
-        {
-            long[] parts = [.. row.Split(',').Select(long.Parse)];
-            return (parts[0], parts[1]);
-        })];
+        return
+        [
+            .. input.Select(row =>
+            {
+                long[] parts = [.. row.Split(',').Select(long.Parse)];
+                return (parts[0], parts[1]);
+            }),
+        ];
     }
 
     private static (int X, int Y)[] BuildOutlineMap((int X, int Y)[] coordinates)
@@ -164,11 +167,12 @@ public class Part02 : ISolution
             outsidePoints.Add(point);
 
             // Explore neighbors
-            (int X, int Y)[] neighbors = [
+            (int X, int Y)[] neighbors =
+            [
                 (point.X + 1, point.Y),
                 (point.X - 1, point.Y),
                 (point.X, point.Y + 1),
-                (point.X, point.Y - 1)
+                (point.X, point.Y - 1),
             ];
             foreach ((int X, int Y) neighbor in neighbors)
             {

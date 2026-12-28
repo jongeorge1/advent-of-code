@@ -8,7 +8,7 @@ using AdventOfCode;
 
 public class Part01 : ISolution
 {
-    const int DirectionBotCount = 2;
+    private const int DirectionBotCount = 2;
 
     public string Solve(string[] input)
     {
@@ -60,8 +60,7 @@ public class Part01 : ISolution
         {
             char targetPosition = code[i];
 
-            string[] possibleRoutes =
-                currentPosition == targetPosition
+            string[] possibleRoutes = currentPosition == targetPosition
                 ? [string.Empty]
                 : padRoutes[(currentPosition, targetPosition)];
 

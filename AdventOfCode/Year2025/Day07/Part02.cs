@@ -13,10 +13,13 @@ public class Part02 : ISolution
         int maxRow = input.Length - 1;
         int maxCol = input[0].Length - 1;
 
-        (int X, int Y)[] splitters = [.. input
-            .SelectMany((row, rowIndex) => row.Select((col, colIndex) => (col, (colIndex, rowIndex))))
-            .Where(t => t.col == '^')
-            .Select(x => x.Item2)];
+        (int X, int Y)[] splitters =
+        [
+            .. input
+                .SelectMany((row, rowIndex) => row.Select((col, colIndex) => (col, (colIndex, rowIndex))))
+                .Where(t => t.col == '^')
+                .Select(x => x.Item2),
+        ];
 
         Stack<(int X, int Y)> locationsToProcess = [];
         locationsToProcess.Push(startLocation);

@@ -12,11 +12,14 @@ public class Part01 : ISolution
     {
         int connectionsToMake = input.Length > 100 ? 1000 : 10;
 
-        List<(int X, int Y, int Z)> junctionBoxes = [..input.Select(r =>
-        {
-            string[] components = r.Split(",");
-            return (int.Parse(components[0]), int.Parse(components[1]), int.Parse(components[2]));
-        })];
+        List<(int X, int Y, int Z)> junctionBoxes =
+        [
+            .. input.Select(r =>
+            {
+                string[] components = r.Split(",");
+                return (int.Parse(components[0]), int.Parse(components[1]), int.Parse(components[2]));
+            }),
+        ];
 
         List<List<(int X, int Y, int Z)>> circuits = [];
         List<((int X, int Y, int Z) Left, (int X, int Y, int Z) Right, double Distance)> distances = BuildDistances(junctionBoxes);

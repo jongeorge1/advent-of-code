@@ -31,9 +31,9 @@
             foreach (Group attacker in attackers.Where(a => a.EffectivePower > 0).OrderByDescending(x => x.EffectivePower).ThenByDescending(x => x.Initiative))
             {
                 Group? selectedDefender = defenders.Where(d => d.EffectivePower > 0 && !allocatedDefenders.Contains(d))
-                    .Select(defender => (defender, attackDamage: defender.CalculateDamageFrom(attacker)))
-                    .Where(d => d.attackDamage != 0)
-                    .OrderByDescending(d => d.attackDamage)
+                    .Select(defender => (defender, AttackDamage: defender.CalculateDamageFrom(attacker)))
+                    .Where(d => d.AttackDamage != 0)
+                    .OrderByDescending(d => d.AttackDamage)
                     .ThenByDescending(d => d.defender.EffectivePower)
                     .ThenByDescending(d => d.defender.Initiative)
                     .Select(d => d.defender)

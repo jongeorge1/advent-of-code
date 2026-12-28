@@ -13,7 +13,7 @@
             // that here, even though we don't care about the values (because we're only storing elements that are "on".
             IDictionary<(int X, int Y, int Z, int W), bool> grid = input
                 .Select(x => x.ToCharArray())
-                .SelectMany((entry, row) => entry.Select((item, col) => (Location: (x: col, y: row, z: 0, w: 0), Entry: item)))
+                .SelectMany((entry, row) => entry.Select((item, col) => (Location: (X: col, Y: row, Z: 0, W: 0), Entry: item)))
                 .Where(entry => entry.Entry == '#')
                 .ToDictionary(item => item.Location, _ => true);
 

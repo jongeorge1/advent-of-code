@@ -12,7 +12,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 public class Part02 : ISolution
 {
-    const int BitsPerNumber = 5;
+    private const int BitsPerNumber = 5;
 
     public string Solve(string[] input)
     {
@@ -39,7 +39,7 @@ public class Part02 : ISolution
 
         public long Target { get; }
 
-        public long[] Buttons { get; }
+        public long[] Buttons { get; } = [];
 
         public int CountButtonPressesToTargetJoltage()
         {

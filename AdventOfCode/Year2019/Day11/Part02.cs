@@ -19,9 +19,9 @@
             new Point(-1, 0),
         ];
 
-        public string Solve(string[] data)
+        public string Solve(string[] input)
         {
-            var vm = new AsyncIntCodeVm(data[0]);
+            var vm = new AsyncIntCodeVm(input[0]);
             vm.InputBuffer.Post(1);
 
             int direction = 0; // Facing up

@@ -5,9 +5,9 @@
 
     public class Part01 : ISolution
     {
-        public string Solve(string[] data)
+        public string Solve(string[] input)
         {
-            var vm = new AsyncIntCodeVm(data[0]);
+            var vm = new AsyncIntCodeVm(input[0]);
             long[] outputs = vm.Execute(1);
 
             return outputs.LastOrDefault().ToString();

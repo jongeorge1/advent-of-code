@@ -29,8 +29,8 @@
                 // Now we need the ingredients from each food that aren't in all of the other foods we've identified
                 ingredientsThatAreNotSpecificAllergens[allergen] = foodsThatContainCurrentAllergen.SelectMany(food => food.Ingredients)
                     .Distinct()
-                    .Select(ingredient => (ingredient, count: foodsThatContainCurrentAllergen.Count(food => food.Ingredients.Contains(ingredient))))
-                    .Where(x => x.count < foodsThatContainCurrentAllergen.Count())
+                    .Select(ingredient => (ingredient, Count: foodsThatContainCurrentAllergen.Count(food => food.Ingredients.Contains(ingredient))))
+                    .Where(x => x.Count < foodsThatContainCurrentAllergen.Count())
                     .Select(x => x.ingredient)
                     .ToList();
 

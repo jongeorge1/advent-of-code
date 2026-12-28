@@ -6,9 +6,9 @@
 
     public class Part02 : ISolution
     {
-        public string Solve(string[] data)
+        public string Solve(string[] input)
         {
-            Point[] points = data
+            Point[] points = input
                 .SelectMany((row, rowNum) => row.ToCharArray().Select((col, colNum) => (new Point(colNum, rowNum), col)))
                 .Where(x => x.col == '#')
                 .Select(x => x.Item1)

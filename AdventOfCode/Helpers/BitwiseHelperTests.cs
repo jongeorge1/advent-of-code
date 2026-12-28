@@ -1,11 +1,10 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿namespace AdventOfCode.Helpers;
 
-namespace AdventOfCode.Helpers;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 [TestClass]
 public class BitwiseHelperTests
 {
-
     [TestMethod]
     [DataRow(new int[] { 1 }, 8, 1)]
     [DataRow(new int[] { 142, 1923 }, 32, 8259222110350)]

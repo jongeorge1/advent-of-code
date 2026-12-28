@@ -10,7 +10,7 @@
         {
             IDictionary<(int X, int Y), bool> grid = input
                 .Select(x => x.ToCharArray())
-                .SelectMany((entry, row) => entry.Select((item, col) => (Location: (x: col, y: row), Entry: item)))
+                .SelectMany((entry, row) => entry.Select((item, col) => (Location: (X: col, Y: row), Entry: item)))
                 .Where(entry => entry.Entry == '#')
                 .ToDictionary(item => item.Location, _ => true);
 

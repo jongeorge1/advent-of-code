@@ -126,4 +126,4 @@ Any other failure is new.
 
 ## Code style
 
-StyleCop and `.editorconfig` apply. Existing code has warnings; don't add new ones. In new files, use file-scoped namespaces with `using` directives inside the namespace, `this.` for instance members, and explicit types unless the type is apparent.
+StyleCop and `.editorconfig` apply. The build has no warnings; keep it that way. In new files, use file-scoped namespaces with `using` directives inside the namespace, `this.` for instance members, and explicit types unless the type is apparent.
