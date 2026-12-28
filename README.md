@@ -25,7 +25,7 @@ dotnet run --project AdventOfCode -c Release -- 2024 1 1
 dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025"
 ```
 
-Advent of Code asks people not to share their puzzle inputs, so they aren't in this repository. To run a solution, save your own input as `input.txt` in that day's folder. The tests don't need it.
+To run a solution, you first need to add your own [puzzle input](#puzzle-inputs). The tests don't need it.
 
 In VS Code, the **Run AoC solution** launch profile asks for the year, day and part, and defaults to today's puzzle.
 
@@ -38,6 +38,14 @@ dotnet AdventOfCode.Benchmarks.dll 2024 1
 ```
 
 A few tests are known to fail, and one 2024 test never seems to finish, so avoid running the whole suite at once. The details are in [AGENTS.md](AGENTS.md#known-test-failures).
+
+## Puzzle inputs
+
+Advent of Code asks people not to share their puzzle inputs, so mine aren't in this repository. Git ignores every `input.txt`, and I removed the old ones from the history in December 2026. If you cloned the repository before then, please make a fresh clone.
+
+To run a solution, save your own input as `input.txt` in that day's folder, for example `AdventOfCode/Year2024/Day01/input.txt`.
+
+I keep a private backup of my inputs outside the repository, because git no longer holds a copy. It has to be refreshed by hand when I add new ones. [AGENTS.md](AGENTS.md#puzzle-inputs) explains where it is and how to restore it.
 
 ## Status
 
@@ -110,7 +118,7 @@ I use [Claude Code](https://claude.com/claude-code) to look after the project, b
 - **No spoilers.** It gives hints, reviews or explanations only when I ask.
 - **Shared helpers only on request.** It adds or changes them only when I ask for that specific helper.
 - **Tests stay honest.** It never changes an expected result to make a test pass.
-- **I supply the puzzle data.** It doesn't fetch anything from the Advent of Code website.
+- **I supply the puzzle data.** It doesn't fetch anything from the Advent of Code website, and never commits or deletes my inputs.
 - **Work happens on `main`.** No branches or worktrees unless I ask.
 
 The full instructions are in [AGENTS.md](AGENTS.md).

@@ -38,6 +38,24 @@ Things that look wrong but are expected:
 - Day 25 traditionally has only one part, so `Part02.cs` may be missing. 2025 has 12 days, not 25.
 - Some solutions use different parameters for the example (such as grid size). These tests put a `TEST` marker at the start of the input, which the solution checks for.
 
+## Puzzle inputs
+
+The repo is public, and Advent of Code asks people not to share their inputs, so `input.txt` files exist only on disk. They are in `.gitignore`, and were removed from the whole git history in December 2026.
+
+- Never commit or force-add an `input.txt`, or copy real input into code, tests or docs.
+- Never delete one, including with `git clean -x`. Checking out a commit doesn't bring them back.
+- Expect them to be missing in a fresh clone or worktree. Tests don't need them; the runner and benchmarks do.
+
+Backups are in `/home/vscode/worktrees/aoc-backup/`, a Docker volume that survives container rebuilds. It isn't a worktree, so don't clean it up.
+
+- `inputs.tar.gz`: all inputs as of 28 December 2026. Later ones aren't included unless the user asks for the backup to be refreshed. To restore missing files without overwriting existing ones, run this from the repo root:
+
+  ```bash
+  tar xzf /home/vscode/worktrees/aoc-backup/inputs.tar.gz --skip-old-files
+  ```
+
+- `history-before-rewrite.bundle`: the full git history from before the inputs were removed. Never push anything from it, or merge it into this repo, as that would publish the inputs again.
+
 ## Scaffolding a new day
 
 The user supplies the puzzle examples and their own input. Don't fetch anything from adventofcode.com; use placeholders for whatever is missing. Use 2025 as the model.
@@ -58,7 +76,7 @@ The user supplies the puzzle examples and their own input. Don't fetch anything 
    }
    ```
 
-2. Create `input.txt` in the same folder, empty if the user hasn't supplied the input. Never overwrite one that has content. Git ignores these files because the repo is public and inputs must not be shared: never commit one, force-add one, or copy real input into code or tests. The local copy may be the only one, so never delete it (including with `git clean -x`).
+2. Create `input.txt` in the same folder, empty if the user hasn't supplied the input. Never overwrite one that has content. See [Puzzle inputs](#puzzle-inputs).
 3. Add an entry for `input.txt` to `AdventOfCode.csproj`. There is no wildcard, and the runner and benchmarks can't find the file without it:
 
    ```xml
