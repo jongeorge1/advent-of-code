@@ -58,7 +58,7 @@ The user supplies the puzzle examples and their own input. Don't fetch anything 
    }
    ```
 
-2. Create `input.txt` in the same folder, empty if the user hasn't supplied the input. Never overwrite one that has content.
+2. Create `input.txt` in the same folder, empty if the user hasn't supplied the input. Never overwrite one that has content. Git ignores these files because the repo is public and inputs must not be shared: never commit one, force-add one, or copy real input into code or tests. The local copy may be the only one, so never delete it (including with `git clean -x`).
 3. Add an entry for `input.txt` to `AdventOfCode.csproj`. There is no wildcard, and the runner and benchmarks can't find the file without it:
 
    ```xml

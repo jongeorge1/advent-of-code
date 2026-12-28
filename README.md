@@ -8,7 +8,7 @@ I originally kept each year in its own repository, some in JavaScript and some i
 
 | Location | Contents |
 |---|---|
-| `AdventOfCode/YearYYYY/DayDD/` | The solution to each part (`Part01.cs`, `Part02.cs`), my puzzle input (`input.txt`) and any supporting code |
+| `AdventOfCode/YearYYYY/DayDD/` | The solution to each part (`Part01.cs`, `Part02.cs`) and any supporting code. My puzzle input (`input.txt`) goes here too, but isn't committed |
 | `AdventOfCode/YearYYYY/AoCTestCases.cs` | Tests for that year, mostly the examples from the puzzle pages plus a few edge cases of my own |
 | `AdventOfCode/Helpers/` | Code shared between puzzles, such as grids, directions and number theory |
 | `AdventOfCode.Benchmarks/` | Benchmarks for each day |
@@ -24,6 +24,8 @@ dotnet run --project AdventOfCode -c Release -- 2024 1 1
 # Run a year's tests
 dotnet test AdventOfCode --filter "FullyQualifiedName~Year2025"
 ```
+
+Advent of Code asks people not to share their puzzle inputs, so they aren't in this repository. To run a solution, save your own input as `input.txt` in that day's folder. The tests don't need it.
 
 In VS Code, the **Run AoC solution** launch profile asks for the year, day and part, and defaults to today's puzzle.
 
