@@ -35,6 +35,14 @@ public class AoCTestCases
     [DataRow(3, 2, "..#....\r\n....#..\r\n.#....#\r\n...#...\r\n#....#.\r\n..#....\r\n....#..", "6", DisplayName = "Day 03, Part 2 - Example 6")]
     [DataRow(3, 2, "#.###\r\n.##.#\r\n##.##\r\n.#.#.\r\n.##.#", "5", DisplayName = "Day 03, Part 2 - Example 7")]
     [DataRow(3, 2, "#######\r\n#######\r\n#######\r\n#######\r\n#######\r\n#######\r\n#######", "196", DisplayName = "Day 03, Part 2 - Example 8")]
+    [DataRow(4, 1, "rgbrgbrgbr\r\n?rv\r\no??v???y\r\n??bg?v??\r\n??b?????\r\n???", "16", DisplayName = "Day 04, Part 1 - Example")]
+    [DataRow(4, 1, "rgbrgbrgbr", "3", DisplayName = "Day 04, Part 1 - Sub-Example 1")]
+    [DataRow(4, 1, "?rv", "2", DisplayName = "Day 04, Part 1 - Sub-Example 2")]
+    [DataRow(4, 1, "o??v???y", "5", DisplayName = "Day 04, Part 1 - Sub-Example 3")]
+    [DataRow(4, 1, "??bg?v??", "4", DisplayName = "Day 04, Part 1 - Sub-Example 4")]
+    [DataRow(4, 1, "??b?????", "1", DisplayName = "Day 04, Part 1 - Sub-Example 5")]
+    [DataRow(4, 1, "???", "1", DisplayName = "Day 04, Part 1 - Sub-Example 6")]
+    [DataRow(4, 2, "rro??\r\n?g\r\n?g???\r\n??r?????\r\n??g?\r\n??\r\nyy?v?o\r\n???v\r\nb?g??\r\n?y??v?or\r\n????r?o\r\n??\r\n?????\r\n?r??v?r", "16", DisplayName = "Day 04, Part 2 - Example")]
     public void Tests(int day, int part, string input, string expectedResult)
     {
         ISolution solution = SolutionFactory.GetSolution(2026, day, part);
