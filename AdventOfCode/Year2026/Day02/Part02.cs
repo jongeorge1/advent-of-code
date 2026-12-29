@@ -10,7 +10,6 @@ public class Part02 : ISolution
     public string Solve(string[] input)
     {
         const string order = "rvbgyo";
-        const string map = "roygbv";
 
         Dictionary<(char, char), int> transitions = new()
         {

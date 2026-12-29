@@ -48,7 +48,7 @@ The repo is public, and Advent of Code asks people not to share their inputs, so
 
 Backups are in `/home/vscode/worktrees/aoc-backup/`, a Docker volume that survives container rebuilds. It isn't a worktree, so don't clean it up.
 
-- `inputs.tar.gz`: all inputs as of 28 December 2026. Later ones aren't included unless the user asks for the backup to be refreshed. To restore missing files without overwriting existing ones, run this from the repo root:
+- `inputs.tar.gz`: every input. Refresh it whenever you set up a new day with a real input, or when the user asks. Build the new archive alongside the old one, and replace the old one only after checking that the new one matches the files on disk and that nothing already backed up is missing or changed. If something is, keep the old archive and tell the user. To restore missing files without overwriting existing ones, run this from the repo root:
 
   ```bash
   tar xzf /home/vscode/worktrees/aoc-backup/inputs.tar.gz --skip-old-files
@@ -93,6 +93,8 @@ When downloading from adventofcode.com:
    Give each `DataRow` a unique `DisplayName`, numbering them where a part has several examples ("Example 1", "Example 2").
 
    Where there is no example yet, use `""` for both input and expected result. This passes against the stub.
+
+4. Refresh the inputs backup, if the day has a real input. See [Puzzle inputs](#puzzle-inputs).
 
 The project file and benchmarks pick up new days automatically.
 

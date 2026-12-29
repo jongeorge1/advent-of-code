@@ -43,7 +43,7 @@ Advent of Code asks people not to share their puzzle inputs, so mine aren't in t
 
 To run a solution, save your own input as `input.txt` in that day's folder, for example `AdventOfCode/Year2024/Day01/input.txt`.
 
-I keep a private backup of my inputs outside the repository, because git no longer holds a copy. It has to be refreshed by hand when I add new ones. [AGENTS.md](AGENTS.md#puzzle-inputs) explains where it is and how to restore it.
+I keep a private backup of my inputs outside the repository, because git no longer holds a copy. Claude refreshes it when setting up a new day. [AGENTS.md](AGENTS.md#puzzle-inputs) explains where it is and how to restore it.
 
 ## Status
 
@@ -62,8 +62,8 @@ As of December 2026. "Solved" means solved on the Advent of Code website, whethe
 | 2023 | 49 | 37 | 35 | 2 | 12 |
 | 2024 | 49 | 41 | 41 | 0 | 8 |
 | 2025 | 23 | 20 | 19 | 1 | 3 |
-| 2026 | 23 | 4 | 4 | 0 | 19 |
-| **Total** | **536** | **482** | **417** | **65** | **54** |
+| 2026 | 23 | 6 | 6 | 0 | 17 |
+| **Total** | **536** | **484** | **419** | **65** | **52** |
 
 Each cell below shows part 1, then part 2.
 
@@ -80,7 +80,7 @@ Each cell below shows part 1, then part 2.
 |--:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 1 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |
 | 2 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |
-| 3 | ✅✅ | ✅✅ | ✅📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
+| 3 | ✅✅ | ✅✅ | ✅📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ |
 | 4 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
 | 5 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
 | 6 | ✅✅ | ✅✅ | 📦📦 | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ✅✅ | ⬜⬜ |
