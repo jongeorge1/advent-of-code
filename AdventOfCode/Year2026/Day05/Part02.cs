@@ -11,25 +11,21 @@ public class Part02 : ISolution
     {
         string[] instructions = ParseInstructions(input[0]);
         HashSet<int> allResults = [0];
-        HashSet<int> lastRoundResults = [0];
 
-        while (lastRoundResults.Count > 0)
+        Queue<int> remainingResults = new();
+        remainingResults.Enqueue(0);
+
+        while (remainingResults.Count > 0)
         {
-            HashSet<int> thisRoundResults = [];
-
-            foreach (int result in lastRoundResults)
+            int current = remainingResults.Dequeue();
+            foreach (string instruction in instructions)
             {
-                foreach (string instruction in instructions)
+                int newResult = GetOutput(current, instruction);
+                if (allResults.Add(newResult))
                 {
-                    int newResult = GetOutput(result, instruction);
-                    if (allResults.Add(newResult))
-                    {
-                        thisRoundResults.Add(newResult);
-                    }
+                    remainingResults.Enqueue(newResult);
                 }
             }
-
-            lastRoundResults = thisRoundResults;
         }
 
         return allResults.Sum().ToString();
@@ -37,7 +33,7 @@ public class Part02 : ISolution
 
     private static int GetOutput(int input, string instruction)
     {
-        int result = input;
+        int result;
 
         if (instruction == "oct")
         {
