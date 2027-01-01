@@ -47,6 +47,8 @@ public class AoCTestCases
     [DataRow(5, 2, "[9] [*9] [/2] [1->9] [oct] [bksp]", "35332647", DisplayName = "Day 05, Part 2 - Example")]
     [DataRow(6, 1, "7-8\r\n6-9,8\r\n1-4,6\r\n5-7,6,2\r\n9-2,4\r\n3-1\r\n8-3", "6", DisplayName = "Day 06, Part 1 - Example")]
     [DataRow(6, 2, "TEST\r\n7-8\r\n6-9,8\r\n1-4,6\r\n5-7,6,2\r\n9-2,4\r\n3-1\r\n8-3", "12,22", DisplayName = "Day 06, Part 2 - Example")]
+    [DataRow(7, 1, "A is at 10606,13707\r\nB is +17,-161 from A\r\nC is -91,+60 from D\r\nE is at 10379,13888\r\nG is +0,-0 from H\r\nSHOVEL is between F and C\r\nF is at 9960,13817\r\nD is between E and B", "10185,13797", DisplayName = "Day 07, Part 1 - Example")]
+    [DataRow(7, 2, "", "", DisplayName = "Day 07, Part 2 - Example")]
     public void Tests(int day, int part, string input, string expectedResult)
     {
         ISolution solution = SolutionFactory.GetSolution(2026, day, part);
